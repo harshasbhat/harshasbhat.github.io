@@ -23,6 +23,10 @@ notebooks:
     file: jupyter/simple_seismic_model.ipynb
   - title: Corrected Spring Block Slider Model
     file: jupyter/simple_seismic_model_corr.ipynb
+  - title: Finite Difference (Heat Diffusion)
+    file: jupyter/diffusion_equation_explicit.ipynb
+  - title: Finite Difference (Heat Diffusion)
+    file: jupyter/diffusion_equation_implicit.ipynb
 
 # The calendar. tag decides the colour; vacances: true marks a holiday week.
 sessions:
