@@ -1,0 +1,103 @@
+---
+layout: page
+title: Tohoku 2011 — earthquake and tsunami
+permalink: /tohoku/
+wide: true
+intro: "Coseismic ground motion from GEONET 1 Hz GPS, followed by the tsunami simulated with FASTWAVES and compared with DART buoy records."
+# Streaming (1800 x 1200) and download (3600 x 2400) files on pCloud. pCloud Public Folder: full-resolution movies in FASTWAVES/, streaming copies, posters and the ZIP in FASTWAVES/web/.
+movies:
+  - id: dark-short
+    label: "Dark · 15 s"
+    web: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_dark_short_web.mp4"
+    poster: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_dark_short_poster.jpg"
+    hires: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/tohoku_quake_tsunami_dark_short.mp4"
+  - id: dark-long
+    label: "Dark · 41 s"
+    web: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_dark_long_web.mp4"
+    poster: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_dark_long_poster.jpg"
+    hires: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/tohoku_quake_tsunami_dark_long.mp4"
+  - id: light-short
+    label: "Light · 15 s"
+    web: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_light_short_web.mp4"
+    poster: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_light_short_poster.jpg"
+    hires: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/tohoku_quake_tsunami_light_short.mp4"
+  - id: light-long
+    label: "Light · 41 s"
+    web: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_light_long_web.mp4"
+    poster: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_light_long_poster.jpg"
+    hires: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/tohoku_quake_tsunami_light_long.mp4"
+download_all: "https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/FASTWAVES/web/tohoku_movies_all_hires.zip"
+---
+<style>
+  .tk-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .tk-bar button {
+    font: inherit; font-size: var(--step--1); font-weight: 600; cursor: pointer;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule);
+    background: var(--surface); color: var(--ink);
+  }
+  .tk-bar button:hover { border-color: var(--accent); }
+  .tk-bar button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .tk-stage { background: var(--stage); border-radius: 6px; overflow: hidden; }
+  .tk-stage video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .tk-dl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .tk-dl a {
+    font-size: var(--step--1); font-weight: 600; padding: 8px 16px; border-radius: 6px;
+    border: 1px solid var(--accent); color: var(--accent); text-decoration: none;
+  }
+  .tk-dl a:hover { background: var(--accent); color: var(--bg); }
+  .tk-note { margin-top: 18px !important; font-size: var(--step--1); color: var(--muted); }
+</style>
+
+<div class="tk-bar" role="group" aria-label="Choose a movie">
+  {% for m in page.movies %}
+  <button type="button" data-id="{{ m.id }}" aria-pressed="false">{{ m.label }}</button>
+  {% endfor %}
+</div>
+
+<div class="tk-stage">
+  <video id="tk-video" controls loop muted playsinline preload="metadata"></video>
+</div>
+
+<div class="tk-dl">
+  <a id="tk-dl-one" href="#" download>Download this movie (3600 × 2400)</a>
+  <a href="{{ page.download_all }}" download>Download all four (ZIP)</a>
+</div>
+
+<p class="tk-note">
+  Earthquake: GEONET 1 Hz PPP displacements, Shu &amp; Xu (2020), PANGAEA
+  <a href="https://doi.org/10.1594/PANGAEA.914110">doi:10.1594/PANGAEA.914110</a> (CC BY 4.0), from GEONET / GSI Japan.
+  Tsunami: FASTWAVES 2D spherical shallow-water simulation. DART records: NOAA NDBC / NCEI.
+  Bathymetry: ETOPO 4′ (NOAA NCEI). Epicentre: USGS. Melkior, Bhat &amp; Amlani (2026).
+</p>
+
+<script>
+(function () {
+  var movies = {{ page.movies | jsonify }};
+  var video = document.getElementById("tk-video");
+  var dl = document.getElementById("tk-dl-one");
+  var buttons = document.querySelectorAll(".tk-bar button");
+
+  function show(id, play) {
+    var m = movies.find(function (x) { return x.id === id; }) || movies[0];
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === m.id ? "true" : "false"); });
+    video.poster = m.poster;
+    video.src = m.web;
+    dl.href = m.hires;
+    if (play) { video.play().catch(function () {}); }
+    if (location.hash !== "#" + m.id) { history.replaceState(null, "", "#" + m.id); }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { show(b.dataset.id, true); });
+  });
+
+  // start with the movie named in the URL (#dark-long, ...), otherwise the one matching the site's light/dark theme
+  var start = location.hash.slice(1);
+  if (!movies.some(function (x) { return x.id === start; })) {
+    var theme = document.documentElement.getAttribute("data-theme");
+    var dark = theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    start = dark ? "dark-short" : "light-short";
+  }
+  show(start, false);
+})();
+</script>
