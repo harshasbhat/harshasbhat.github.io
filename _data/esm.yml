@@ -8,7 +8,8 @@ base: https://filedn.eu/lg5rE6ReEB4XtX4pGFBGRh4/Teaching/ENS/Earthquake2026/
 links:
   - title: Lecture notes
     file: latex/master.pdf
-
+  - title: Slides on Supershear Earthquakes (Navid Kheridast)
+    file: latex/slides/Supershear_Earthquakes.pptx
 # The "Jupyter notebooks" dropdown, in this order. Leave empty ([]) to hide it.
 notebooks: []
 
