@@ -27,6 +27,8 @@ notebooks:
     file: jupyter/diffusion_equation_explicit.ipynb
   - title: Finite Difference (Heat Diffusion)
     file: jupyter/diffusion_equation_implicit.ipynb
+  - title: Coupling Thermal and Pore pressure Diffusion
+    file: jupyter/coupling_tp_dilatancy.ipynb
 
 # The calendar. tag decides the colour; vacances: true marks a holiday week.
 sessions:
