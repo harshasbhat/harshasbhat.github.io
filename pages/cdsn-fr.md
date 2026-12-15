@@ -14,6 +14,8 @@ published: true
 
 Cette page résume ce qu'il faut savoir pour candidater à un contrat doctoral spécifique normalien (CDSN) au département de Géosciences de l'ENS. En cas de différence, [l'intranet de l'ENS](https://intranet.ens.psl.eu/fr/direction/direction-des-etudes-de-la-vie-etudiante-et-des-carrieres-devec/contrats-doctoraux-ens-2) fait foi.
 
+**Vous envisagez de candidater ?** Ajoutez votre nom dans [le tableau CDSN 2027 du département](https://grist.numerique.gouv.fr/o/docs/jNoyFxyd1MxS/CDSN-2027), ou vérifiez vos informations si vous y êtes déjà. Cela ne remplace pas la déclaration d'intention de janvier.
+
 **Contact :** Harsha S. Bhat, [harsha.bhat@ens.fr](mailto:harsha.bhat@ens.fr)
 
 ## Calendrier 2026-2027

@@ -14,6 +14,8 @@ published: true
 
 This page covers what you need to know to apply for a CDSN (*contrat doctoral spécifique normalien*) in the Geosciences department at ENS. If anything differs, the [ENS intranet](https://intranet.ens.psl.eu/fr/direction/direction-des-etudes-de-la-vie-etudiante-et-des-carrieres-devec/contrats-doctoraux-ens-2) is the official reference.
 
+**Thinking of applying?** Add your name to [the department's CDSN 2027 table](https://grist.numerique.gouv.fr/o/docs/jNoyFxyd1MxS/CDSN-2027), or check your details if you are already listed. This does not replace the declaration of intent in January.
+
 **Contact:** Harsha S. Bhat, [harsha.bhat@ens.fr](mailto:harsha.bhat@ens.fr)
 
 ## Timeline 2026-2027
